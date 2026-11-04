@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- Tarjeta: ocupa toda la pantalla -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_tarjeta"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="72dp"
+        android:paddingBottom="32dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Categorías"
+            android:textColor="@color/morado"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="110dp"
+            android:layout_height="2dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="32dp"
+            android:background="@drawable/bg_linea_dorada" />
+
+        <!-- Los botones se reparten en el espacio que queda -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:columnCount="2"
+            android:rowCount="4">
+
+            <TextView
+                android:id="@+id/btnInternet"
+                style="@style/BotonCategoria"
+                android:text="Internet" />
+
+            <TextView
+                android:id="@+id/btnCultura"
+                style="@style/BotonCategoria"
+                android:text="Cultura general" />
+
+            <TextView
+                android:id="@+id/btnComida"
+                style="@style/BotonCategoria"
+                android:text="Comida" />
+
+            <TextView
+                android:id="@+id/btnSistemas"
+                style="@style/BotonCategoria"
+                android:text="Sistemas" />
+
+            <TextView
+                android:id="@+id/btnPaises"
+                style="@style/BotonCategoria"
+                android:text="Países" />
+
+            <TextView
+                android:id="@+id/btnMemes"
+                style="@style/BotonCategoria"
+                android:text="Memes" />
+
+            <TextView
+                android:id="@+id/btnFamosos"
+                style="@style/BotonCategoria"
+                android:text="Famosos" />
+
+            <TextView
+                android:id="@+id/btnObjetos"
+                style="@style/BotonCategoria"
+                android:text="Objetos" />
+        </GridLayout>
+    </LinearLayout>
+
+    <!-- Flecha arriba a la IZQUIERDA -->
+    <ImageButton
+        android:id="@+id/btnAtras"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="28dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Regresar"
+        android:src="@drawable/ic_flecha_atras" />
+
+</FrameLayout>
