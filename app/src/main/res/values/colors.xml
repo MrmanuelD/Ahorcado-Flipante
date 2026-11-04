@@ -11,4 +11,9 @@
     <color name="nivel_bloqueado_borde">#C9B88F</color>
     <color name="nivel_bloqueado_sombra">#B7A787</color>
     <color name="nivel_bloqueado_texto">#8C7F66</color>
+    <color name="crema">#F5EBCF</color>
+    <color name="borde_crema">#E8D9A8</color>
+    <color name="morado">#3B2F5C</color>
+    <color name="dorado">#D4A24C</color>
+    <color name="terracota">#D65A3D</color>
 </resources>
