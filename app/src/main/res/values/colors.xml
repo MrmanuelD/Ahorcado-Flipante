@@ -7,4 +7,8 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="nivel_bloqueado_fondo">#E3D5B5</color>
+    <color name="nivel_bloqueado_borde">#C9B88F</color>
+    <color name="nivel_bloqueado_sombra">#B7A787</color>
+    <color name="nivel_bloqueado_texto">#8C7F66</color>
 </resources>
