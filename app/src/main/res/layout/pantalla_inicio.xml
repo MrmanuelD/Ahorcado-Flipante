@@ -1,6 +1,293 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- ============================================================
+     PANTALLA DE INICIO - AHORCADO FLIPANTE
+     FrameLayout raíz: pone el fondo crema en toda la pantalla y
+     deja 16dp de margen para que se vea el marco redondeado.
+     ============================================================ -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#F6EACD"
+    android:padding="16dp">
 
-</LinearLayout>
+    <!-- MARCO: tarjeta con esquinas redondeadas y borde beige.
+         Dentro va todo el contenido de la pantalla. -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:cardBackgroundColor="#F6EACD"
+        app:cardCornerRadius="32dp"
+        app:cardElevation="0dp"
+        app:strokeColor="#DDCDA2"
+        app:strokeWidth="2dp">
+
+        <!-- ScrollView: permite deslizar si la pantalla es pequeña y
+             el contenido no cabe. fillViewport hace que ocupe toda
+             la altura cuando sí cabe. -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <!-- Columna vertical: apila título, personaje y botón
+                 uno debajo del otro, centrados horizontalmente. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="32dp"
+                android:paddingBottom="70dp">
+
+                <!-- ===== ENCABEZADO ===== -->
+
+                <!-- Texto pequeño superior -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Welcome to"
+                    android:textColor="#7A6A55"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <!-- Título principal en morado oscuro -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:text="Ahorcado"
+                    android:textColor="#3A2D4D"
+                    android:textSize="46sp" />
+
+                <!-- Subtítulo en rojo, girado 4° a la izquierda
+                     (rotation negativa) para el efecto "flipante" -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-black"
+                    android:rotation="-4"
+                    android:text="Flipante"
+                    android:textColor="#D9583B"
+                    android:textSize="36sp" />
+
+                <!-- Línea dorada decorativa bajo el subtítulo -->
+                <View
+                    android:layout_width="120dp"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="4dp"
+                    android:background="#C98A3A" />
+
+                <!-- ===== ESCENA DEL PERSONAJE =====
+                     FrameLayout: permite apilar vistas una sobre otra
+                     (como capas). El orden importa: lo que va primero
+                     queda atrás y lo último queda al frente. -->
+                <FrameLayout
+                    android:layout_width="300dp"
+                    android:layout_height="320dp"
+                    android:layout_marginTop="16dp">
+
+                    <!-- Capa 1: círculo beige de fondo.
+                         Es un cuadrado de 270dp con radio de 135dp
+                         (la mitad), lo que lo convierte en círculo. -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="270dp"
+                        android:layout_height="270dp"
+                        android:layout_gravity="center"
+                        app:cardBackgroundColor="#EFE0B9"
+                        app:cardCornerRadius="135dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp" />
+
+                    <!-- Capa 2: destellos decorativos (4 estrellitas).
+                         Usan el carácter ✦ y se colocan en distintas
+                         esquinas con layout_gravity y márgenes. -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginEnd="14dp"
+                        android:text="✦"
+                        android:textColor="#C98A3A"
+                        android:textSize="30sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|start"
+                        android:layout_marginStart="2dp"
+                        android:layout_marginTop="70dp"
+                        android:text="✦"
+                        android:textColor="#C98A3A"
+                        android:textSize="26sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="2dp"
+                        android:text="✦"
+                        android:textColor="#D9583B"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginBottom="60dp"
+                        android:text="✦"
+                        android:textColor="#D9583B"
+                        android:textSize="16sp" />
+
+                    <!-- Capa 3: sombra ovalada bajo los pies -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="150dp"
+                        android:layout_height="14dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="14dp"
+                        app:cardBackgroundColor="#EBD9AE"
+                        app:cardCornerRadius="7dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp" />
+
+                    <!-- Capa 4: cuerpo morado con borde oscuro -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="120dp"
+                        android:layout_height="150dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="25dp"
+                        app:cardBackgroundColor="#7A6385"
+                        app:cardCornerRadius="50dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#3A2D4D"
+                        app:strokeWidth="3dp" />
+
+                    <!-- Capa 5: pañuelo rojo en el cuello -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="32dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:layout_marginTop="165dp"
+                        app:cardBackgroundColor="#D9583B"
+                        app:cardCornerRadius="4dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#3A2D4D"
+                        app:strokeWidth="2dp" />
+
+                    <!-- Capa 6: cabeza color piel -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="105dp"
+                        android:layout_height="100dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:layout_marginTop="85dp"
+                        app:cardBackgroundColor="#FFE0B3"
+                        app:cardCornerRadius="50dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#3A2D4D"
+                        app:strokeWidth="3dp" />
+
+                    <!-- Capa 7: copa (parte alta) del sombrero -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="90dp"
+                        android:layout_height="60dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:layout_marginTop="22dp"
+                        app:cardBackgroundColor="#F2C45E"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#3A2D4D"
+                        app:strokeWidth="3dp" />
+
+                    <!-- Capa 8: cinta oscura del sombrero -->
+                    <View
+                        android:layout_width="88dp"
+                        android:layout_height="14dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:layout_marginTop="62dp"
+                        android:background="#3A2D4D" />
+
+                    <!-- Capa 9: detalle rojo de la cinta, desplazado
+                         22dp a la derecha con translationX -->
+                    <View
+                        android:layout_width="14dp"
+                        android:layout_height="9dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:layout_marginTop="64dp"
+                        android:background="#D9583B"
+                        android:translationX="22dp" />
+
+                    <!-- Capa 10: ala ancha del sombrero (al frente,
+                         tapa la parte superior de la cabeza) -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="190dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:layout_marginTop="74dp"
+                        app:cardBackgroundColor="#EDB84F"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#3A2D4D"
+                        app:strokeWidth="3dp" />
+                </FrameLayout>
+
+                <!-- ===== BOTÓN "JUGAR" =====
+                     Truco: se apilan dos capas. Una tarjeta oscura
+                     abajo (la "sombra" sólida) y el botón rojo encima,
+                     5dp más arriba, para dar efecto 3D. -->
+                <FrameLayout
+                    android:layout_width="220dp"
+                    android:layout_height="68dp"
+                    android:layout_marginTop="24dp">
+
+                    <!-- Sombra sólida del botón -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="58dp"
+                        android:layout_gravity="bottom"
+                        app:cardBackgroundColor="#3A2D4D"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp" />
+
+                    <!-- Botón real. El id btnPlay es el que usas en
+                         Kotlin con findViewById para detectar el clic.
+                         insetTop/insetBottom en 0 quitan el margen
+                         interno que Material agrega por defecto. -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPlay"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:fontFamily="sans-serif-black"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:stateListAnimator="@null"
+                        android:text="Jugar"
+                        android:textAllCaps="false"
+                        android:textColor="#F6EACD"
+                        android:textSize="24sp"
+                        app:backgroundTint="#D9583B"
+                        app:cornerRadius="18dp"
+                        app:strokeColor="#3A2D4D"
+                        app:strokeWidth="3dp" />
+                </FrameLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ===== CRÉDITOS =====
+             Está fuera del ScrollView para que quede fijo en la
+             esquina inferior izquierda aunque se deslice el contenido.
+             El \n hace el salto de línea. -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="24dp"
+            android:layout_marginBottom="18dp"
+            android:text="By Mendivil y\nDiaz Z"
+            android:textColor="#7A6A55"
+            android:textSize="16sp" />
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>
