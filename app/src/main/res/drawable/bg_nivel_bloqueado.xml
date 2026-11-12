@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/nivel_bloqueado_sombra" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+    <item android:bottom="5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/nivel_bloqueado_fondo" />
+            <stroke android:width="1.5dp" android:color="@color/nivel_bloqueado_borde" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+</layer-list>
