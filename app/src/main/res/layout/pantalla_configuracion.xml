@@ -237,7 +237,8 @@
                     android:text="← Volver"
                     android:textAllCaps="false"
                     android:textColor="#7A6A55"
-                    android:textSize="18sp" />
+                    android:textSize="18sp"
+                    <!--comentario!-->
 
             </LinearLayout>
         </ScrollView>
