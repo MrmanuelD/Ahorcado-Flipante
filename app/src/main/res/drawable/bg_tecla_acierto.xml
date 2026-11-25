@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo de la tecla cuando la letra SÍ estaba en la palabra.
+     Mismo estilo 3D que bg_boton_categoria pero en verde. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/morado" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+    <item android:bottom="5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/verde_acierto" />
+            <stroke android:width="1.5dp" android:color="@color/morado" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+</layer-list>

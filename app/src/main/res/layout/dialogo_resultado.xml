@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+     VENTANA DE RESULTADO (pop-up)
+     Sale encima de la pantalla de juego cuando se termina el nivel.
+     Los textos se cambian desde PantallaJuego.kt según si ganó o perdió.
+     ============================================================ -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="28dp"
+    android:paddingEnd="28dp">
+
+    <!-- Sombra sólida morada abajo de la tarjeta (efecto 3D) -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="6dp"
+        app:cardBackgroundColor="#3A2D4D"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp" />
+
+    <!-- Tarjeta crema -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        app:cardBackgroundColor="#F6EAD0"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="0dp"
+        app:strokeColor="#3A2D4D"
+        app:strokeWidth="3dp">
+
+        <!-- X para cerrar, arriba a la derecha -->
+        <TextView
+            android:id="@+id/btnCerrar"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="6dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Cerrar"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="#3A2D4D"
+            android:textSize="22sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="30dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/tvMensaje"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:gravity="center"
+                android:textColor="#3A2D4D"
+                android:textSize="32sp"
+                tools:text="Nivel\nsuperado" />
+
+            <TextView
+                android:id="@+id/tvEstrellas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:letterSpacing="0.1"
+                android:textColor="#E5B040"
+                android:textSize="44sp"
+                tools:text="★★☆" />
+
+            <!-- Solo se ve si perdió (muestra la palabra) o si acabó la categoría -->
+            <TextView
+                android:id="@+id/tvDetalle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="#7A6A55"
+                android:textSize="16sp"
+                android:visibility="gone"
+                tools:text="La palabra era: TACOS"
+                tools:visibility="visible" />
+
+            <!-- Botón principal (Siguiente / Reintentar).
+                 Uso el mismo fondo de las categorías para el efecto 3D. -->
+            <TextView
+                android:id="@+id/btnAccion"
+                android:layout_width="190dp"
+                android:layout_height="60dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_boton_categoria"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="sans-serif-black"
+                android:gravity="center"
+                android:paddingBottom="5dp"
+                android:textColor="#F6EACD"
+                android:textSize="22sp"
+                tools:text="Siguiente" />
+
+            <TextView
+                android:id="@+id/btnVerNiveles"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="?attr/selectableItemBackground"
+                android:padding="6dp"
+                android:text="Ver niveles"
+                android:textColor="#7A6A55"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>

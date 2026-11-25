@@ -1,10 +1,10 @@
 package com.example.ahorcado_flipante
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.GridLayout
-import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -22,12 +22,15 @@ class PantallaNiveles : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.pantalla_niveles)
+        respetarBarrasDelSistema()
 
         categoria = intent.getStringExtra(EXTRA_CATEGORIA) ?: "Memes"
         grid = findViewById(R.id.gridNiveles)
 
         findViewById<TextView>(R.id.tvTitulo).text = categoria
-        findViewById<ImageButton>(R.id.btnAtras).setOnClickListener { finish() }
+        // btnAtras en el XML es un TextView con la flecha "←", no un ImageButton.
+        // Si se busca como ImageButton la app se cierra al entrar a esta pantalla.
+        findViewById<View>(R.id.btnAtras).setOnClickListener { finish() }
     }
 
     // Se redibuja al volver de jugar un nivel, para reflejar el nuevo progreso
@@ -100,12 +103,11 @@ class PantallaNiveles : AppCompatActivity() {
     }
 
     private fun abrirNivel(nivel: Int) {
-        // TODO: reemplaza esto por la pantalla de tu juego, por ejemplo:
-        // val intent = Intent(this, PantallaJuego::class.java)
-        // intent.putExtra(EXTRA_CATEGORIA, categoria)
-        // intent.putExtra("nivel", nivel)
-        // startActivity(intent)
-        Toast.makeText(this, "Abriendo nivel $nivel de $categoria", Toast.LENGTH_SHORT).show()
+        // Mando la categoría y el número de nivel para que el juego sepa qué palabra cargar
+        val intent = Intent(this, PantallaJuego::class.java)
+        intent.putExtra(PantallaJuego.EXTRA_CATEGORIA, categoria)
+        intent.putExtra(PantallaJuego.EXTRA_NIVEL, nivel)
+        startActivity(intent)
     }
 
     private fun dp(valor: Int): Int =

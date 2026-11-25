@@ -2,7 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Para la opción de vibración de la pantalla de configuración -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <application
+        android:name=".AhorcadoApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -14,7 +18,8 @@
 
         <activity
             android:name=".controlador.Pantalla_inicio"
-            android:exported="true">
+            android:exported="true"
+            android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -23,7 +28,24 @@
 
         <activity
             android:name=".controlador.Pantalla_configuracion"
-            android:exported="true" />
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- Pantallas del juego. exported="false" porque solo se abren desde la misma app -->
+        <activity
+            android:name=".PantallaCategorias"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".PantallaNiveles"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".PantallaJuego"
+            android:exported="false"
+            android:screenOrientation="portrait" />
 
     </application>
 

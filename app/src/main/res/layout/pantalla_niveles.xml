@@ -3,8 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F6EAD0"
-    android:fitsSystemWindows="true">
+    android:background="#F6EAD0">
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
@@ -42,7 +41,9 @@
                     android:textColor="#3A2D4D"
                     android:textSize="30sp" />
 
+                <!-- El texto se cambia desde Kotlin según la categoría elegida -->
                 <TextView
+                    android:id="@+id/tvTitulo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
@@ -75,6 +76,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:columnCount="2">
+
+                    <!-- Estos 6 niveles solo sirven para ver el diseño en la vista previa.
+                         Al correr la app, PantallaNiveles.kt los borra y los vuelve a crear
+                         con item_nivel.xml según el progreso guardado. -->
 
                     <!-- NIVEL 1 (activo, 3 estrellas) -->
                     <FrameLayout
