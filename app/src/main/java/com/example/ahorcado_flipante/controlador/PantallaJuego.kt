@@ -1,4 +1,4 @@
-package com.example.ahorcado_flipante
+package com.example.ahorcado_flipante.controlador
 
 import android.app.Dialog
 import android.graphics.Color
@@ -12,6 +12,16 @@ import android.view.Window
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.example.ahorcado_flipante.R
+import com.example.ahorcado_flipante.modelo.BancoPalabras
+import com.example.ahorcado_flipante.modelo.BaseDatos
+import com.example.ahorcado_flipante.modelo.JugadorActual
+import com.example.ahorcado_flipante.modelo.Partida
+import com.example.ahorcado_flipante.modelo.ProgresoNiveles
+import com.example.ahorcado_flipante.utilidades.GestorAudio
+import com.example.ahorcado_flipante.utilidades.dp
+import com.example.ahorcado_flipante.utilidades.respetarBarrasDelSistema
+import com.example.ahorcado_flipante.vista.AhorcadoView
 
 /**
  * Pantalla donde se juega un nivel (CU4 Jugar nivel y CU5 Seleccionar letra).
@@ -164,6 +174,14 @@ class PantallaJuego : AppCompatActivity() {
 
         val gano = partida.verificarResultado() == Partida.Estado.GANADA
         val estrellas = partida.calcularEstrellas()
+
+        // Guardo la partida en el historial del jugador actual (tabla "partidas")
+        val jugador = JugadorActual.id(this)
+        if (jugador != JugadorActual.NINGUNO) {
+            BaseDatos.obtener(this).registrarPartida(
+                jugador, categoria, nivel, partida.palabra, gano, partida.errores, estrellas
+            )
+        }
 
         if (gano) {
             // Esto es lo que desbloquea el siguiente nivel en PantallaNiveles

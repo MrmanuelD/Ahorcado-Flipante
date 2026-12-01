@@ -5,9 +5,8 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.example.ahorcado_flipante.PantallaCategorias
 import com.example.ahorcado_flipante.R
-import com.example.ahorcado_flipante.respetarBarrasDelSistema
+import com.example.ahorcado_flipante.utilidades.respetarBarrasDelSistema
 
 class Pantalla_inicio : AppCompatActivity() {
 

@@ -33,17 +33,17 @@
 
         <!-- Pantallas del juego. exported="false" porque solo se abren desde la misma app -->
         <activity
-            android:name=".PantallaCategorias"
+            android:name=".controlador.PantallaCategorias"
             android:exported="false"
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".PantallaNiveles"
+            android:name=".controlador.PantallaNiveles"
             android:exported="false"
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".PantallaJuego"
+            android:name=".controlador.PantallaJuego"
             android:exported="false"
             android:screenOrientation="portrait" />
 

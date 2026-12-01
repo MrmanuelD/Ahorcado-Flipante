@@ -1,4 +1,4 @@
-package com.example.ahorcado_flipante
+package com.example.ahorcado_flipante.modelo
 
 import android.content.Context
 

@@ -1,8 +1,12 @@
-package com.example.ahorcado_flipante
+package com.example.ahorcado_flipante.modelo
+
 
 /**
- * Banco de palabras guardado en la app, así el juego funciona sin internet.
- * 8 categorías con 6 palabras cada una = 48 niveles.
+ * Banco de palabras del juego. 8 categorías con 6 palabras cada una = 48 niveles.
+ *
+ * La lista de abajo solo se usa para LLENAR la base de datos la primera vez
+ * (ver BaseDatos.insertarDatosIniciales). Después, las palabras se leen de la tabla "palabras".
+ * Si agregan o cambian palabras aquí, suban VERSION_BD en BaseDatos para que se recargue.
  *
  * Reglas para agregar palabras:
  *  - En MAYÚSCULAS y sin acentos (el teclado no tiene Á, É, etc.)
@@ -14,7 +18,7 @@ package com.example.ahorcado_flipante
  */
 object BancoPalabras {
 
-    private val palabras = mapOf(
+    internal val palabrasIniciales = mapOf(
         "Internet" to listOf("WIFI", "CORREO", "YOUTUBE", "DESCARGA", "SERVIDOR", "CONTRASEÑA"),
         "Cultura general" to listOf("MUSEO", "VOLCAN", "PLANETA", "ECLIPSE", "OXIGENO", "PIRAMIDE"),
         "Comida" to listOf("TACOS", "TAMAL", "POZOLE", "MACHACA", "CHILORIO", "AGUACHILE"),
@@ -25,11 +29,9 @@ object BancoPalabras {
         "Objetos" to listOf("LAMPARA", "CUCHARA", "MOCHILA", "TIJERAS", "PARAGUAS", "SOMBRERO")
     )
 
-    fun obtenerCategorias(): List<String> = palabras.keys.toList()
+    fun obtenerCategorias(): List<String> = BaseDatos.obtener().obtenerCategorias()
 
     /** nivel va de 1 a 6. Si algo viene mal regreso una palabra por defecto para que no truene. */
-    fun obtenerPalabra(categoria: String, nivel: Int): String {
-        val lista = palabras[categoria] ?: return "AHORCADO"
-        return lista.getOrElse(nivel - 1) { lista.last() }
-    }
+    fun obtenerPalabra(categoria: String, nivel: Int): String =
+        BaseDatos.obtener().obtenerPalabra(categoria, nivel) ?: "AHORCADO"
 }

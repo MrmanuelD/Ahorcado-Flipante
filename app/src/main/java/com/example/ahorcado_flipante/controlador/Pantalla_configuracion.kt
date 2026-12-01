@@ -4,10 +4,10 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.ahorcado_flipante.Configuracion
-import com.example.ahorcado_flipante.GestorAudio
 import com.example.ahorcado_flipante.R
-import com.example.ahorcado_flipante.respetarBarrasDelSistema
+import com.example.ahorcado_flipante.modelo.Configuracion
+import com.example.ahorcado_flipante.utilidades.GestorAudio
+import com.example.ahorcado_flipante.utilidades.respetarBarrasDelSistema
 import com.google.android.material.switchmaterial.SwitchMaterial
 
 class Pantalla_configuracion : AppCompatActivity() {

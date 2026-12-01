@@ -1,4 +1,4 @@
-package com.example.ahorcado_flipante
+package com.example.ahorcado_flipante.modelo
 
 /**
  * Lógica de una partida del ahorcado (clase Partida del diagrama de clases).

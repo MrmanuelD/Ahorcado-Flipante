@@ -81,9 +81,9 @@
                 tools:text="Nivel 2" />
 
             <!-- ===== DIBUJO DEL AHORCADO =====
-                 Es una vista hecha por nosotros (AhorcadoView.kt).
+                 Es una vista hecha por nosotros (vista/AhorcadoView.kt).
                  layout_weight="1" hace que tome todo el espacio que sobra. -->
-            <com.example.ahorcado_flipante.AhorcadoView
+            <com.example.ahorcado_flipante.vista.AhorcadoView
                 android:id="@+id/vistaAhorcado"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"

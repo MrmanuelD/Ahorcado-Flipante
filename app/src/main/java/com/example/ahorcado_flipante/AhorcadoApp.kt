@@ -3,6 +3,8 @@ package com.example.ahorcado_flipante
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import com.example.ahorcado_flipante.modelo.BaseDatos
+import com.example.ahorcado_flipante.utilidades.GestorAudio
 
 /**
  * Clase de la aplicación (se registra en el AndroidManifest con android:name).
@@ -17,6 +19,9 @@ class AhorcadoApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+
+        // Abre (o crea la primera vez) la base de datos ahorcado.db
+        BaseDatos.iniciar(this)
 
         registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) {

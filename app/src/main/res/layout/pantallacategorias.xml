@@ -29,8 +29,23 @@
             android:layout_width="110dp"
             android:layout_height="2dp"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="32dp"
+            android:layout_marginBottom="12dp"
             android:background="@drawable/bg_linea_dorada" />
+
+        <!-- Jugador actual. Al tocarlo se abre la ventana para cambiar de jugador -->
+        <TextView
+            android:id="@+id/tvJugador"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="6dp"
+            android:text="Elegir jugador"
+            android:textColor="@color/terracota"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
         <!-- Los botones se reparten en el espacio que queda -->
         <GridLayout

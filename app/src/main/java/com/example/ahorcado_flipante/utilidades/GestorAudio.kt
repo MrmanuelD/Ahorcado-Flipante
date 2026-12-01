@@ -1,4 +1,4 @@
-package com.example.ahorcado_flipante
+package com.example.ahorcado_flipante.utilidades
 
 import android.content.Context
 import android.media.AudioManager
@@ -6,6 +6,7 @@ import android.media.MediaPlayer
 import android.media.ToneGenerator
 import android.os.VibrationEffect
 import android.os.Vibrator
+import com.example.ahorcado_flipante.modelo.Configuracion
 
 /**
  * Clase GestorAudio del diagrama: música de fondo y efectos al elegir letra.

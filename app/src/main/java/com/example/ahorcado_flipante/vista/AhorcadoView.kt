@@ -1,4 +1,4 @@
-package com.example.ahorcado_flipante
+package com.example.ahorcado_flipante.vista
 
 import android.content.Context
 import android.graphics.Canvas

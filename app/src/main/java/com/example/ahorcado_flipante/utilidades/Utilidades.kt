@@ -1,4 +1,4 @@
-package com.example.ahorcado_flipante
+package com.example.ahorcado_flipante.utilidades
 
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
