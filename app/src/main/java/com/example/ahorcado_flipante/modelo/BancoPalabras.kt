@@ -28,6 +28,77 @@ object BancoPalabras {
         "Famosos" to listOf("MESSI", "FRIDA", "CHABELO", "SHAKIRA", "EINSTEIN", "CANTINFLAS"),
         "Objetos" to listOf("LAMPARA", "CUCHARA", "MOCHILA", "TIJERAS", "PARAGUAS", "SOMBRERO")
     )
+    /** Una pista por nivel, en el MISMO orden que palabrasIniciales. */
+    private val pistas = mapOf(
+        "Internet" to listOf(
+            "Señal invisible que te conecta sin cables",
+            "Mensajes que envías con un @",
+            "Plataforma de videos con botón rojo",
+            "Guardar un archivo de la red en tu celular",
+            "Computadora que almacena y entrega páginas web",
+            "Clave secreta para entrar a tu cuenta"
+        ),
+        "Cultura general" to listOf(
+            "Lugar donde se exhiben obras y objetos históricos",
+            "Montaña que puede lanzar lava",
+            "La Tierra y Marte son ejemplos",
+            "Cuando un astro tapa la luz de otro",
+            "Gas que respiramos para vivir",
+            "Construcción de Egipto con forma triangular"
+        ),
+        "Comida" to listOf(
+            "Tortilla doblada con carne y salsa",
+            "Masa envuelta en hoja de maíz y cocida al vapor",
+            "Caldo de maíz con carne, típico de fiestas",
+            "Carne seca deshebrada, típica del norte",
+            "Carne de cerdo en salsa de chile, típica de Sinaloa",
+            "Camarón con limón, chile y pepino, típico de Sinaloa"
+        ),
+        "Sistemas" to listOf(
+            "Lenguaje con el que se programa esta app",
+            "Sistema operativo de tu celular, con robot verde",
+            "Bloque de código que se puede llamar varias veces",
+            "Espacio con nombre que guarda un dato",
+            "Serie de pasos para resolver un problema",
+            "Programa que traduce el código a lenguaje de máquina"
+        ),
+        "Países" to listOf(
+            "País del sol naciente",
+            "Su bandera tiene un águila sobre un nopal",
+            "País del carnaval y el Amazonas, habla portugués",
+            "Su bandera tiene una hoja de maple",
+            "País europeo, cuna del flamenco y la paella",
+            "País sudamericano del tango y la Patagonia"
+        ),
+        "Memes" to listOf(
+            "Algo que se comparte masivamente en redes",
+            "Quien provoca en internet solo para molestar",
+            "Algo que te da vergüenza ajena",
+            "Forma cariñosa de llamar a un perrito",
+            "Imagen pequeña que mandas en el chat",
+            "Adulto que todavía se comporta como joven"
+        ),
+        "Famosos" to listOf(
+            "Futbolista argentino con el número 10",
+            "Pintora mexicana famosa por sus autorretratos",
+            "Conductor mexicano, cumplía años cada domingo",
+            "Cantante colombiana famosa por su baile",
+            "Físico de la teoría de la relatividad",
+            "Comediante mexicano del \"Ahí está el detalle\""
+        ),
+        "Objetos" to listOf(
+            "Da luz en una habitación",
+            "La usas para comer sopa",
+            "La llevas en la espalda con tus cosas",
+            "Sirven para cortar papel",
+            "Te protege de la lluvia",
+            "Prenda para la cabeza que cubre del sol"
+        )
+    )
+
+    /** nivel va de 1 a 6. Si no hay pista regresa un texto genérico para que no truene. */
+    fun obtenerPista(categoria: String, nivel: Int): String =
+        pistas[categoria]?.getOrNull(nivel - 1) ?: "Categoría: $categoria"
 
     fun obtenerCategorias(): List<String> = BaseDatos.obtener().obtenerCategorias()
 

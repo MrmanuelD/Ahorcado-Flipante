@@ -79,6 +79,19 @@
                 android:textColor="#7A6A55"
                 android:textSize="14sp"
                 tools:text="Nivel 2" />
+            <!-- Pista de la palabra, se pone desde Kotlin -->
+            <TextView
+                android:id="@+id/tvPista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="12dp"
+                android:gravity="center"
+                android:textColor="#3A2D4D"
+                android:textSize="15sp"
+                android:textStyle="italic"
+                tools:text="💡 Señal invisible que te conecta sin cables" />
 
             <!-- ===== DIBUJO DEL AHORCADO =====
                  Es una vista hecha por nosotros (vista/AhorcadoView.kt).

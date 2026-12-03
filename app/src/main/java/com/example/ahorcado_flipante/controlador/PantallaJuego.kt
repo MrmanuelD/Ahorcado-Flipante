@@ -45,6 +45,7 @@ class PantallaJuego : AppCompatActivity() {
     private lateinit var tvPalabra: TextView
     private lateinit var tvFallos: TextView
     private lateinit var tvNivel: TextView
+    private lateinit var tvPista: TextView
     private lateinit var contenedorTeclado: LinearLayout
 
     // Guardo cada tecla con su letra para poder desactivarla después
@@ -65,6 +66,7 @@ class PantallaJuego : AppCompatActivity() {
         vistaAhorcado = findViewById(R.id.vistaAhorcado)
         tvPalabra = findViewById(R.id.tvPalabra)
         tvFallos = findViewById(R.id.tvFallos)
+        tvPista = findViewById(R.id.tvPista)
         tvNivel = findViewById(R.id.tvNivel)
         contenedorTeclado = findViewById(R.id.contenedorTeclado)
 
@@ -79,6 +81,7 @@ class PantallaJuego : AppCompatActivity() {
     private fun cargarNivel(numero: Int) {
         nivel = numero
         tvNivel.text = "Nivel $nivel"
+        tvPista.text = "💡 ${BancoPalabras.obtenerPista(categoria, nivel)}"
         partida.iniciarPartida(BancoPalabras.obtenerPalabra(categoria, nivel))
 
         // Dejo todas las teclas como nuevas
