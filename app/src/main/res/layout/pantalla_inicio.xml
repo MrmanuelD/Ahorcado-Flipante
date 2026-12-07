@@ -84,6 +84,7 @@
                      (como capas). El orden importa: lo que va primero
                      queda atrás y lo último queda al frente. -->
                 <FrameLayout
+                    android:id="@+id/personaje"
                     android:layout_width="300dp"
                     android:layout_height="320dp"
                     android:layout_marginTop="16dp">
