@@ -3,20 +3,35 @@ package com.example.ahorcado_flipante.modelo
 
 /**
  * Banco de palabras del juego. 8 categorías con 6 palabras cada una = 48 niveles.
+ * Además hay UN nivel secreto para todo el juego (se abre tocando 7 veces al personaje
+ * de la pantalla de inicio).
  *
- * La lista de abajo solo se usa para LLENAR la base de datos la primera vez
+ * La lista palabrasIniciales solo se usa para LLENAR la base de datos la primera vez
  * (ver BaseDatos.insertarDatosIniciales). Después, las palabras se leen de la tabla "palabras".
- * Si agregan o cambian palabras aquí, suban VERSION_BD en BaseDatos para que se recargue.
+ * Si agregan o cambian palabras ahí, suban VERSION_BD en BaseDatos para que se recargue.
+ *
+ * La palabra secreta NO va en la base de datos: está aquí abajo (PALABRA_SECRETA),
+ * así que cambiarla no requiere subir VERSION_BD.
  *
  * Reglas para agregar palabras:
  *  - En MAYÚSCULAS y sin acentos (el teclado no tiene Á, É, etc.)
  *  - La Ñ sí se puede porque está en el teclado
- *  - Una palabra por nivel, de la más fácil (corta) a la más difícil (larga)
+ *  - Sin espacios y de máximo 10 o 11 letras para que quepan en pantalla
  *
  * Los nombres tienen que ser iguales a los textos de los botones en pantallacategorias.xml,
  * porque PantallaNiveles guarda el progreso usando el nombre de la categoría.
  */
 object BancoPalabras {
+
+    // ---- Nivel secreto ----
+    /** Nombre de "categoría" que usa el nivel secreto. No existe en la base de datos. */
+    const val CATEGORIA_SECRETA = "Secreto"
+
+    /** Se manda como número de nivel. Es mayor que 6 para que el juego lo trate como el último. */
+    const val NIVEL_SECRETO = 7
+
+    private const val PALABRA_SECRETA = "MendivilyDiaz"
+    private const val PISTA_SECRETA = "Creadores del juego"
 
     internal val palabrasIniciales = mapOf(
         "Internet" to listOf("WIFI", "CORREO", "YOUTUBE", "DESCARGA", "SERVIDOR", "CONTRASEÑA"),
@@ -28,6 +43,7 @@ object BancoPalabras {
         "Famosos" to listOf("MESSI", "FRIDA", "CHABELO", "SHAKIRA", "EINSTEIN", "CANTINFLAS"),
         "Objetos" to listOf("LAMPARA", "CUCHARA", "MOCHILA", "TIJERAS", "PARAGUAS", "SOMBRERO")
     )
+
     /** Una pista por nivel, en el MISMO orden que palabrasIniciales. */
     private val pistas = mapOf(
         "Internet" to listOf(
@@ -96,13 +112,17 @@ object BancoPalabras {
         )
     )
 
-    /** nivel va de 1 a 6. Si no hay pista regresa un texto genérico para que no truene. */
-    fun obtenerPista(categoria: String, nivel: Int): String =
-        pistas[categoria]?.getOrNull(nivel - 1) ?: "Categoría: $categoria"
-
     fun obtenerCategorias(): List<String> = BaseDatos.obtener().obtenerCategorias()
 
     /** nivel va de 1 a 6. Si algo viene mal regreso una palabra por defecto para que no truene. */
-    fun obtenerPalabra(categoria: String, nivel: Int): String =
-        BaseDatos.obtener().obtenerPalabra(categoria, nivel) ?: "AHORCADO"
+    fun obtenerPalabra(categoria: String, nivel: Int): String {
+        if (categoria == CATEGORIA_SECRETA) return PALABRA_SECRETA
+        return BaseDatos.obtener().obtenerPalabra(categoria, nivel) ?: "AHORCADO"
+    }
+
+    /** Si no hay pista regresa un texto genérico para que no truene. */
+    fun obtenerPista(categoria: String, nivel: Int): String {
+        if (categoria == CATEGORIA_SECRETA) return PISTA_SECRETA
+        return pistas[categoria]?.getOrNull(nivel - 1) ?: "Categoría: $categoria"
+    }
 }

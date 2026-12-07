@@ -79,6 +79,7 @@
                 android:textColor="#7A6A55"
                 android:textSize="14sp"
                 tools:text="Nivel 2" />
+
             <!-- Pista de la palabra, se pone desde Kotlin -->
             <TextView
                 android:id="@+id/tvPista"

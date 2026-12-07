@@ -66,8 +66,8 @@ class PantallaJuego : AppCompatActivity() {
         vistaAhorcado = findViewById(R.id.vistaAhorcado)
         tvPalabra = findViewById(R.id.tvPalabra)
         tvFallos = findViewById(R.id.tvFallos)
-        tvPista = findViewById(R.id.tvPista)
         tvNivel = findViewById(R.id.tvNivel)
+        tvPista = findViewById(R.id.tvPista)
         contenedorTeclado = findViewById(R.id.contenedorTeclado)
 
         findViewById<TextView>(R.id.tvTitulo).text = categoria
@@ -80,7 +80,7 @@ class PantallaJuego : AppCompatActivity() {
 
     private fun cargarNivel(numero: Int) {
         nivel = numero
-        tvNivel.text = "Nivel $nivel"
+        tvNivel.text = if (categoria == BancoPalabras.CATEGORIA_SECRETA) "Nivel secreto ⭐" else "Nivel $nivel"
         tvPista.text = "💡 ${BancoPalabras.obtenerPista(categoria, nivel)}"
         partida.iniciarPartida(BancoPalabras.obtenerPalabra(categoria, nivel))
 
@@ -223,7 +223,11 @@ class PantallaJuego : AppCompatActivity() {
         if (gano) {
             tvMensaje.text = "Nivel\nsuperado"
             if (esUltimoNivel) {
-                tvDetalle.text = "¡Completaste la categoría!"
+                tvDetalle.text = if (categoria == BancoPalabras.CATEGORIA_SECRETA) {
+                    "¡Completaste el nivel secreto!"
+                } else {
+                    "¡Completaste la categoría!"
+                }
                 tvDetalle.visibility = View.VISIBLE
                 btnAccion.text = "Ver niveles"
                 btnAccion.setOnClickListener { dialogo.dismiss(); finish() }
